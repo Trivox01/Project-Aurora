@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
+const _BaseEnemy = preload("res://enemy/base_enemy.gd")
+
 @warning_ignore("unused_signal")
 signal coin_collected()
 
@@ -62,8 +64,8 @@ func take_damage(amount: int = 1) -> void:
 
 
 func _on_hurt_box_body_entered(body: Node) -> void:
-	if body is Enemy:
-		var enemy := body as Enemy
+	if body is _BaseEnemy:
+		var enemy := body as _BaseEnemy
 		var knockback_dir = (global_position - enemy.global_position).normalized()
 		velocity = knockback_dir * KNOCKBACK_FORCE
 		take_damage(1)

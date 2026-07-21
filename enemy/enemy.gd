@@ -1,7 +1,5 @@
 class_name Enemy
-extends CharacterBody2D
-
-const _LootDrop = preload("res://loot_drop.gd")
+extends "res://enemy/base_enemy.gd"
 
 enum State {
 	WALKING,
@@ -11,7 +9,6 @@ enum State {
 const WALK_SPEED = 22.0
 
 var _state := State.WALKING
-var health: Node
 
 @onready var gravity: int = ProjectSettings.get(&"physics/2d/default_gravity")
 @onready var platform_detector := $PlatformDetector as RayCast2D
@@ -22,20 +19,12 @@ var health: Node
 
 
 func _ready() -> void:
-	var health_script := preload("res://health_component.gd")
-	health = health_script.new()
-	health.max_health = 1
-	health.invulnerability_duration = 0.0
-	add_child(health)
-	health.died.connect(_on_health_depleted)
+	max_health = 1
+	invulnerability_duration = 0.0
+	super()
 
 
-func take_damage(amount: int = 1) -> void:
-	health.take_damage(amount)
-
-
-func _on_health_depleted() -> void:
-	_LootDrop.spawn(global_position, get_parent())
+func _on_death() -> void:
 	destroy()
 
 

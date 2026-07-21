@@ -2,6 +2,9 @@ class_name Bullet
 extends RigidBody2D
 
 
+const _BaseEnemy = preload("res://enemy/base_enemy.gd")
+
+
 @onready var animation_player := $AnimationPlayer as AnimationPlayer
 
 
@@ -10,5 +13,5 @@ func destroy() -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Enemy:
-		(body as Enemy).take_damage(1)
+	if body is _BaseEnemy:
+		(body as _BaseEnemy).take_damage(1)
