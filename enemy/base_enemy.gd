@@ -42,5 +42,26 @@ func _do_loot_drop() -> void:
 	_LootDrop.spawn(global_position, get_parent())
 
 
+func _find_player() -> Node2D:
+	var tree := get_tree()
+	if not tree:
+		return null
+	for child in tree.root.get_children():
+		var result = _find_player_recursive(child)
+		if result:
+			return result
+	return null
+
+
+func _find_player_recursive(node: Node) -> Node2D:
+	if node is Player:
+		return node as Node2D
+	for child in node.get_children():
+		var result = _find_player_recursive(child)
+		if result:
+			return result
+	return null
+
+
 func _on_death() -> void:
 	queue_free()
