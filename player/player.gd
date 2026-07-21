@@ -63,7 +63,8 @@ func take_damage(amount: int = 1) -> void:
 
 func _on_hurt_box_body_entered(body: Node) -> void:
 	if body is Enemy:
-		var knockback_dir = (global_position - body.global_position).normalized()
+		var enemy := body as Enemy
+		var knockback_dir = (global_position - enemy.global_position).normalized()
 		velocity = knockback_dir * KNOCKBACK_FORCE
 		take_damage(1)
 
